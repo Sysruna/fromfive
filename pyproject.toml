@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fromfive"
+version = "0.1.0a1"
+description = "Your open-source personal AI staff, working on your rhythm — starting from 5 minutes."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.11"
+authors = [{name = "Sysruna"}]
+
+[project.scripts]
+fromfive = "fromfive.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

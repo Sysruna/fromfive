@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0-alpha",
+  "rhythms": [
+    {
+      "id": "inbox-triage-5m",
+      "name": "5-minute priority inbox & alert check",
+      "interval_minutes": 5,
+      "extension": "tasks",
+      "requires_hitl": false,
+      "quiet_hours": {
+        "start_hour": 23,
+        "end_hour": 7
+      }
+    },
+    {
+      "id": "reservation-watch-15m",
+      "name": "15-minute reservation slot watch",
+      "interval_minutes": 15,
+      "extension": "browser",
+      "requires_hitl": true,
+      "quiet_hours": {
+        "start_hour": 23,
+        "end_hour": 7
+      }
+    },
+    {
+      "id": "hourly-locker-digest-60m",
+      "name": "60-minute personal locker summary",
+      "interval_minutes": 60,
+      "extension": "vault",
+      "requires_hitl": false,
+      "quiet_hours": null
+    }
+  ]
+}

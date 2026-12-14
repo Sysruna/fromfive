@@ -1,0 +1,37 @@
+name: FromFive CI (3-Gate Standalone Verification)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  gate1-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Gate 1 - Schema & Zero-Leak Hygiene
+        run: PYTHONPATH=src python3 -m fromfive.cli validate
+
+  gate2-unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Gate 2 - Standalone Engine, Vault, HITL & Plugin Tests
+        run: PYTHONPATH=src python3 -m unittest discover -s tests -v
+
+  gate3-dco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gate 3 - Verify DCO Signed-off-by on HEAD
+        run: |
+          git log -1 --pretty=%B | grep -q "^Signed-off-by:"
