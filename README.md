@@ -92,8 +92,7 @@ python3 -m unittest discover -s tests -v
 - `vestmd` adapter — enforce scoped JIT session leases and parameter guards
 - `syncdok` adapter — coordinate multiple personal AI staff in a shared room
 - `agentapis` adapter — discover agent-allowed APIs, MCP servers, and x402 services
-- `vroker` adapter — post a personal staff's results and questions to a team hub, and read what the
-  hub queues for this instance (same `GET /v2/pulse` signal as `syncdok`)
+- `vroker` adapter — source tasks, submit verification receipts, and query milestone status
 
 The list above is documentation: the runtime registry in `src/fromfive/plugins.py` still declares
 four slots, and adding the fifth is the runtime owner's change, not this contract release.
