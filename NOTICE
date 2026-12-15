@@ -7,9 +7,10 @@ This product includes software developed as part of the FromFive project
 Licensed under the Apache License, Version 2.0 (see LICENSE or
 LICENSES/Apache-2.0.txt).
 
-The shared contract documents under contracts/ are identical, apart from the
-"$id" member, to those published in vestmd (https://github.com/wgd85/vestmd);
-the digests in contracts/contracts.lock.json are the same in both repositories.
+The shared contract documents under schemas/contracts/ are byte-identical to
+those published by the other repositories of the standard (vestmd, rolemd,
+agentapis, syncdok, vroker); schemas/contracts/contracts.lock.json records the
+SHA-256 of each file, and the same lock is published by every one of them.
 
 Third-party notices
 

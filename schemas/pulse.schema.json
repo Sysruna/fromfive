@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/syncdok/2.0/pulse.schema.json",
+  "title": "Sysruna SyncDok/FromFive GET /v2/pulse Wire Schema (v2.0)",
+  "description": "Zero-Payload metadata-only signal shared byte-identically between SyncDok (server) and FromFive (5-minute 0-token watcher). PII and message bodies are strictly forbidden.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "workspace_cursor",
+    "has_work",
+    "pending_count",
+    "work_digest",
+    "policy_rev",
+    "next_min_poll_sec"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "workspace_cursor": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "has_work": {
+      "type": "boolean"
+    },
+    "pending_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pending_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128
+      }
+    },
+    "wake_hashes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      }
+    },
+    "work_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "policy_rev": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "next_min_poll_sec": {
+      "type": "integer",
+      "minimum": 60
+    }
+  },
+  "additionalProperties": false
+}

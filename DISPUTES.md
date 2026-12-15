@@ -14,7 +14,7 @@ where a real dispute needs a lawyer, this document only says who decides the pro
 | **Behaviour** | "The 5-minute tick calls the model when nothing changed." | Issue with a reproduction |
 | **Safety default** | "The cost cap should be higher by default." | Issue; owner decision, see §5 |
 | **Conformance** | "Art. 50 disclosure must be machine-readable on this channel." | Issue citing the clause (§4) |
-| **Contract** | "Changing this pulse field breaks the tick loop." | Issue here, per `contracts/README.md` §6 |
+| **Contract** | "Changing this pulse field breaks the tick loop." | Issue here, per `docs/CONTRACTS.md` §6 |
 | **Security** | "A page can open the local WebSocket." | Private advisory, never a public issue |
 | **Licensing** | "This file has no SPDX line." | Issue; fixed by the licence owner of that path |
 | **Naming** | "The package is not `fromfive`." | Blocking issue; see §7 |
@@ -52,11 +52,11 @@ this project:
   the user of this software, so the software makes the marking the default and removes the excuse
   (`docs/EU_AI_ACT_DISCLOSURE.md`).
 - **RFC 9457 / RFC 6750** — transport and authentication failures are problem details plus a bearer
-  challenge; a policy denial is not one of them (`contracts/error.schema.json`).
+  challenge; a policy denial is not one of them (`schemas/contracts/problem.schema.json`).
 - **RFC 8785 (JCS)** — anything hashed or compared is canonicalised first, and `NaN`/`Infinity` are
   not representable.
-- **The pulse contract** — `spec/pulse.schema.json`, `docs/PULSE_WATCHER.md`: a 5-minute tick reads a
-  cheap signal and never wakes a model.
+- **The pulse contract** — `schemas/pulse.schema.json` (shared with `syncdok`), `docs/PULSE_WATCHER.md`:
+  a 5-minute tick reads a cheap signal and never wakes a model.
 - **The cost contract** — `spec/cost-budget.schema.json`: three hard ceilings, `halt_and_notify`.
 - **The local binding rules** — `docs/LOCAL_DAEMON_SECURITY.md`: loopback only, strict `Origin`
   allowlist, `Host` check.

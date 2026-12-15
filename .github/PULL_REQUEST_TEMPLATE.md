@@ -12,7 +12,7 @@
 - [ ] SPDX `Apache-2.0` line on every new file
 - [ ] No model call added to a 5-minute tick (`docs/PULSE_WATCHER.md`)
 - [ ] Safety defaults (cost ceilings, AI disclosure, loopback bind, `Origin` allowlist) are not loosened
-- [ ] If a shared contract changed: `contracts/contracts.lock.json` regenerated, **and** the same change
-      is prepared for `wgd85/vestmd` (`contracts/README.md` §6)
+- [ ] If a shared contract changed: `schemas/contracts/contracts.lock.json` updated with the new digests,
+      **and** the identical bytes prepared for the other five repositories (`docs/CONTRACTS.md` §6)
 - [ ] If a spec changed: `spec/README.md` followed, examples still valid, `$id` versioned
 - [ ] If a P0 item moved: the matching row in `docs/P0_CONFORMANCE.md` is updated

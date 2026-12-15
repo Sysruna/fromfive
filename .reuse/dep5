@@ -1,0 +1,26 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: fromfive
+Upstream-Contact: https://github.com/wgd85/fromfive/issues
+Source: https://github.com/wgd85/fromfive
+
+# Files that cannot carry an SPDX header (JSON, GitHub metadata, verbatim licence texts)
+# are licensed here. Source files keep their own in-file `SPDX-License-Identifier:` line,
+# which takes precedence over this file.
+Files: *
+Copyright: 2026 Sysruna
+License: Apache-2.0
+
+Files: spec/*.json
+ schemas/*.json
+ schemas/contracts/*
+ examples/*.json
+Copyright: 2026 Sysruna
+License: Apache-2.0
+
+Files: LICENSES/Apache-2.0.txt
+Copyright: 2004 The Apache Software Foundation
+License: Apache-2.0
+
+Files: .reuse/dep5
+Copyright: 2026 Sysruna
+License: Apache-2.0

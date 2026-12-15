@@ -41,16 +41,19 @@ Rules:
 
 ## Changing a contract or a spec
 
-`contracts/` is shared with [`vestmd`](https://github.com/wgd85/vestmd); `spec/` is this product's own
-wire format. Both are contracts that someone already codes against.
+`schemas/contracts/` and `schemas/pulse.schema.json` are byte-identical to the copies published by the
+other repositories of the standard; `spec/` is this product's own wire format. Both are contracts that
+someone already codes against.
 
 1. Classify the change: additive (**MINOR**) or breaking (**MAJOR**).
-2. Read [`contracts/README.md`](contracts/README.md) §6 and [`spec/README.md`](spec/README.md).
-3. Regenerate `contracts/contracts.lock.json` if a contract changed, and keep `spec/examples/` valid —
-   CI validates the examples and rejects the negative controls.
-4. A shared contract change lands identically (except `$id`) in `vestmd` in the same release window.
-5. A published tag is never rewritten: a change means a new version, a new URN suffix, a new pinned
-   URL.
+2. Read [`docs/CONTRACTS.md`](docs/CONTRACTS.md) §6 and [`spec/README.md`](spec/README.md).
+3. Change the bytes and `schemas/contracts/contracts.lock.json` together, and keep `spec/examples/`
+   and `schemas/examples/` valid — CI validates the digests and the examples, and rejects the negative
+   controls (`tools/verify_contracts.py`).
+4. A shared contract change lands identically in every repository that publishes it in the same
+   release window. There is no per-repository `$id` to adjust any more.
+5. A published tag is never rewritten: a change means a new contract version, a new `$id` path and new
+   URN suffixes.
 
 ## Local verification
 

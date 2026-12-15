@@ -1,8 +1,12 @@
-# P0 Conformance Status — `v0.2.0`
+# P0 Conformance Status — `v0.2.1`
 
 Scope of this tag: the P0 audit items of `P0_AUDIT_SPEC_v0.2.md` are **locked as documents, schemas
 and governance**. Runtime code is owned separately (implementation/CLI owner) and is untouched here;
 every item says which side of that line it is on.
+
+`v0.2.1` is a hotfix of `v0.2.0`: no requirement was dropped, the contract set moved to the single
+standard path `schemas/contracts/`, the pulse wire schema became the shared `schemas/pulse.schema.json`,
+and the repository governance was completed.
 
 Legend: **DONE** = implemented and testable in this repository · **LOCKED** = contract written and
 pinned here, runtime not yet written against it · **GAP** = required and missing on both sides.
@@ -11,27 +15,31 @@ pinned here, runtime not yet written against it · **GAP** = required and missin
 
 | # | P0 requirement | Status | Artefact |
 |---|---|---|---|
-| G1 | Four shared lightweight contracts (zero runtime dependencies) | **DONE** | `contracts/` (identifier, schema-pin, error, receipt) + `contracts/contracts.lock.json` |
-| G2 | `urn:x-sysruna:<kind>:<namespace>/<name>@<semver>` + `sha256:<hex>` | **DONE** | `contracts/identifier.schema.json`, `contracts/README.md` §3 |
-| G3 | JSON Schema Draft 2020-12 + `schema_version` MAJOR.MINOR + raw URL pinning | **DONE** | `contracts/schema-pin.schema.json`; `$id` of every schema pinned at `v0.2.0` |
-| G4 | Dual standard error contract (AuthZEN `200`/decision vs RFC 9457 + RFC 6750) | **DONE** (contract) | `contracts/error.schema.json` |
-| G5 | Common receipt envelope (execution / decision / settlement) | **DONE** (contract) | `contracts/receipt.schema.json` |
+| G1 | Five shared lightweight contracts (zero runtime dependencies) | **DONE** | `schemas/contracts/` (identifier, schema-pin, authzen-decision, problem, receipt) + `contracts.lock.json` |
+| G2 | `urn:x-sysruna:<kind>:<namespace>/<name>@<semver>` + `sha256:<hex>` | **DONE** | `schemas/contracts/identifier.schema.json`, `docs/CONTRACTS.md` §3 |
+| G3 | JSON Schema Draft 2020-12 + `schema_version` MAJOR.MINOR + versioned `$id` | **DONE** | `schemas/contracts/schema-pin.schema.json`; every contract `$id` under `https://schemas.sysruna.com/contracts/0.2.1/` |
+| G4 | Dual standard error contract (AuthZEN `200`/decision vs RFC 9457 + RFC 6750) | **DONE** (contract) | `schemas/contracts/authzen-decision.schema.json` + `problem.schema.json` |
+| G5 | Common receipt envelope (execution / decision / settlement / sync / revocation) | **DONE** (contract) | `schemas/contracts/receipt.schema.json` |
 | G6 | `LICENSES/` with the verbatim Apache-2.0 text | **DONE** | `LICENSES/`, `LICENSES/README.md` |
 | G7 | `NOTICE` | **DONE** | `NOTICE` |
 | G8 | `CONTRIBUTING.md` — DCO 1.1, contract change policy, standalone-first rule | **DONE** | `CONTRIBUTING.md` |
 | G9 | `DISPUTES.md` — dispute and decision record | **DONE** | `DISPUTES.md`, `docs/decisions/` |
 | G10 | DCO 1.1 check on every commit of a push/PR | **DONE** | `.github/workflows/dco.yml` (whole range) alongside the Gate 3 HEAD check in `ci.yml` |
-| G11 | Contracts and specs verified in CI | **DONE** | `.github/workflows/contracts.yml`, `.github/workflows/schemas.yml` |
+| G11 | Contracts and specs verified in CI | **DONE** | `.github/workflows/contracts.yml` → `tools/verify_contracts.py`, `.github/workflows/schemas.yml` |
 | G12 | OIDC Trusted Publishers, no long-lived publish token, manual release approval | **DONE** (policy) | `docs/RELEASING.md` |
-| G13 | README raw-URL index and GitHub Topics aligned | **DONE** | `README.md` §Shared contracts |
-| G14 | `v0.2.0` annotated tag | **DONE** | release tag `v0.2.0` |
+| G13 | README index and GitHub Topics aligned | **DONE** | `README.md` §Shared lightweight contracts |
+| G14 | Shared wire schema for `GET /v2/pulse` (one file, one digest, shared with `syncdok`) | **DONE** | `schemas/pulse.schema.json`, `schemas/contracts/contracts.lock.json` (`wire_schemas`) |
+| G15 | `CODE_OF_CONDUCT.md` | **DONE** | `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) |
+| G16 | REUSE/SPDX coverage for files that cannot carry a header | **DONE** | `.reuse/dep5`, `LICENSES/` |
+| G17 | Optional-plugin list states `vroker` as an adapter | **DONE** (documentation) | `README.md` §Core Principles, §Optional Plugins; the runtime slot is the runtime owner's change |
+| G18 | `v0.2.1` annotated tag | **DONE** | release tag `v0.2.1` |
 
 ## 2. P0 protocol items
 
 | # | P0 requirement | Status | Where |
 |---|---|---|---|
 | P1 | 5-minute tick performs **zero LLM calls** | **LOCKED** | `docs/PULSE_WATCHER.md` §1; rhythm floor and quiet hours are **DONE** (`src/fromfive/rhythm.py`) |
-| P2 | `GET /v2/pulse` + `If-None-Match` → `304 Not Modified`, `has_work` gate | **LOCKED** | `spec/pulse.schema.json`, `docs/PULSE_WATCHER.md` §2 |
+| P2 | `GET /v2/pulse` + `If-None-Match` → `304 Not Modified`, `has_work` gate | **LOCKED** | `schemas/pulse.schema.json` (shared wire schema), `docs/PULSE_WATCHER.md` §2 |
 | P3 | Only `has_work: true` may start a 15m/60m worker | **LOCKED** | `docs/PULSE_WATCHER.md` §1–2 |
 | P4 | Duplicate-launch prevention across rhythms (`work_digest` idempotency key / `claim-lease`) | **LOCKED** | `docs/PULSE_WATCHER.md` §3 |
 | P5 | `401`/`403` (`retryable: false`) stops polling and notifies the owner | **LOCKED** | `docs/PULSE_WATCHER.md` §2 table |
@@ -45,7 +53,7 @@ pinned here, runtime not yet written against it · **GAP** = required and missin
 | P13 | Kill-switch and HITL before sensitive actions | **DONE** | `src/fromfive/hitl.py`, `tests/test_fromfive_core.py` |
 | P14 | Standalone-first: no forced dependency on the sibling specs | **DONE** | `src/fromfive/plugins.py` (off by default), `CONTRIBUTING.md` |
 
-**Counts.** Documentation/schema/governance: 14 of 14 done. P0 protocol: 2 done, 1 partial, 11 locked
+**Counts.** Documentation/schema/governance: 18 of 18 done. P0 protocol: 2 done, 1 partial, 11 locked
 for the runtime owner, 0 unassigned gaps.
 
 ## 3. What "LOCKED" means for the next owner
@@ -53,7 +61,7 @@ for the runtime owner, 0 unassigned gaps.
 A locked item has a normative document, a machine-checkable schema where applicable, and an example
 validated in CI. The implementation either satisfies it or changes it through `DISPUTES.md` §4 —
 diverging silently is a defect, because a downstream consumer verifies the contract digest in
-`contracts/contracts.lock.json`.
+`schemas/contracts/contracts.lock.json`.
 
 ## 4. Verification performed for this tag
 

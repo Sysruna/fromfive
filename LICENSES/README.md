@@ -5,7 +5,7 @@ the layout used by the [REUSE](https://reuse.software/) specification.
 
 | SPDX identifier | Text | Applies to |
 |---|---|---|
-| `Apache-2.0` | [`Apache-2.0.txt`](./Apache-2.0.txt) | Everything in this repository: `src/fromfive/`, `spec/`, `contracts/`, `examples/`, `tests/`, documentation |
+| `Apache-2.0` | [`Apache-2.0.txt`](./Apache-2.0.txt) | Everything in this repository: `src/fromfive/`, `spec/`, `schemas/`, `examples/`, `tests/`, documentation |
 
 The root [`../LICENSE`](../LICENSE) file is the same Apache-2.0 text and is kept because GitHub and
 downstream packagers read the licence from the repository root. Every source file carries an

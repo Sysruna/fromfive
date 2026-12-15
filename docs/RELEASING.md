@@ -36,11 +36,11 @@ gh release create vX.Y.Z -R wgd85/fromfive --title "FromFive vX.Y.Z — <summary
 
 ## 3. What each release note must state
 
-1. **Which line it is**: runtime release, contract/governance lock, or both. `v0.2.0` is a contract
-   and governance lock; the package stays `0.1.0a1`.
+1. **Which line it is**: runtime release, contract/governance lock, or both. `v0.2.1` is a contract
+   hotfix; the package stays `0.1.0a1`.
 2. **Conformance movement**: which `docs/P0_CONFORMANCE.md` rows changed status.
-3. **Contract digests**: the four `sha256:` values in `contracts/contracts.lock.json` — these must
-   equal the digests published by `vestmd` for the same release window.
+3. **Contract digests**: the five `sha256:` values in `schemas/contracts/contracts.lock.json` — these
+   must equal the lock published by every other repository of the standard in the same release window.
 4. **Safety defaults** that changed: cost ceilings, disclosure default, binding address, Origin
    allowlist. A change to any of these is called out in bold, because it changes what the assistant
    may spend or say.
@@ -48,9 +48,9 @@ gh release create vX.Y.Z -R wgd85/fromfive --title "FromFive vX.Y.Z — <summary
 
 ## 4. Contract releases and `vestmd`
 
-`vestmd` owns the text of the shared contracts; `FromFive` publishes the same bytes except for `$id`.
-A release whose `contracts.lock.json` differs from the one in `wgd85/vestmd` is not published. See
-`contracts/README.md` §6.
+`vestmd` owns the contract index; every repository of the standard publishes the same bytes and the
+same `contracts.lock.json`. A release whose lock differs from `wgd85/vestmd` — or from the standard's
+own ZIP — is not published. See `docs/CONTRACTS.md` §6.
 
 ## 5. Rollback
 
