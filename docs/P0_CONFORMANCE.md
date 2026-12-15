@@ -1,12 +1,13 @@
-# P0 Conformance Status — `v0.2.1`
+# P0 Conformance Status — `v0.2.2`
 
 Scope of this tag: the P0 audit items of `P0_AUDIT_SPEC_v0.2.md` are **locked as documents, schemas
 and governance**. Runtime code is owned separately (implementation/CLI owner) and is untouched here;
 every item says which side of that line it is on.
 
-`v0.2.1` is a hotfix of `v0.2.0`: no requirement was dropped, the contract set moved to the single
-standard path `schemas/contracts/`, the pulse wire schema became the shared `schemas/pulse.schema.json`,
-and the repository governance was completed.
+`v0.2.2` is a mini patch on top of the `v0.2.1` hotfix: no requirement was dropped. The shared
+contracts moved one contract version (`0.2.2`, with the `agent` / `owner` / `adapter` URN kinds and
+reverse-domain namespaces), and the lock now names **two** wire schemas shared with `syncdok`:
+`schemas/pulse.schema.json` and the `POST /v2/claim` lease at `schemas/claim.schema.json`.
 
 Legend: **DONE** = implemented and testable in this repository · **LOCKED** = contract written and
 pinned here, runtime not yet written against it · **GAP** = required and missing on both sides.
@@ -16,8 +17,8 @@ pinned here, runtime not yet written against it · **GAP** = required and missin
 | # | P0 requirement | Status | Artefact |
 |---|---|---|---|
 | G1 | Five shared lightweight contracts (zero runtime dependencies) | **DONE** | `schemas/contracts/` (identifier, schema-pin, authzen-decision, problem, receipt) + `contracts.lock.json` |
-| G2 | `urn:x-sysruna:<kind>:<namespace>/<name>@<semver>` + `sha256:<hex>` | **DONE** | `schemas/contracts/identifier.schema.json`, `docs/CONTRACTS.md` §3 |
-| G3 | JSON Schema Draft 2020-12 + `schema_version` MAJOR.MINOR + versioned `$id` | **DONE** | `schemas/contracts/schema-pin.schema.json`; every contract `$id` under `https://schemas.sysruna.com/contracts/0.2.1/` |
+| G2 | `urn:x-sysruna:<kind>:<namespace>/<name>@<semver>` + `sha256:<hex>` | **DONE** | `schemas/contracts/identifier.schema.json` (14 kinds, reverse-domain namespaces), `docs/CONTRACTS.md` §3 |
+| G3 | JSON Schema Draft 2020-12 + `schema_version` MAJOR.MINOR + versioned `$id` | **DONE** | `schemas/contracts/schema-pin.schema.json`; every contract `$id` under `https://schemas.sysruna.com/contracts/0.2.2/` |
 | G4 | Dual standard error contract (AuthZEN `200`/decision vs RFC 9457 + RFC 6750) | **DONE** (contract) | `schemas/contracts/authzen-decision.schema.json` + `problem.schema.json` |
 | G5 | Common receipt envelope (execution / decision / settlement / sync / revocation) | **DONE** (contract) | `schemas/contracts/receipt.schema.json` |
 | G6 | `LICENSES/` with the verbatim Apache-2.0 text | **DONE** | `LICENSES/`, `LICENSES/README.md` |
@@ -28,20 +29,20 @@ pinned here, runtime not yet written against it · **GAP** = required and missin
 | G11 | Contracts and specs verified in CI | **DONE** | `.github/workflows/contracts.yml` → `tools/verify_contracts.py`, `.github/workflows/schemas.yml` |
 | G12 | OIDC Trusted Publishers, no long-lived publish token, manual release approval | **DONE** (policy) | `docs/RELEASING.md` |
 | G13 | README index and GitHub Topics aligned | **DONE** | `README.md` §Shared lightweight contracts |
-| G14 | Shared wire schema for `GET /v2/pulse` (one file, one digest, shared with `syncdok`) | **DONE** | `schemas/pulse.schema.json`, `schemas/contracts/contracts.lock.json` (`wire_schemas`) |
+| G14 | Shared wire schemas with `syncdok` — `GET /v2/pulse` body and `POST /v2/claim` lease | **DONE** | `schemas/pulse.schema.json`, `schemas/claim.schema.json`, both in `contracts.lock.json` (`wire_schemas`) |
 | G15 | `CODE_OF_CONDUCT.md` | **DONE** | `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1) |
 | G16 | REUSE/SPDX coverage for files that cannot carry a header | **DONE** | `.reuse/dep5`, `LICENSES/` |
 | G17 | Optional-plugin list states `vroker` as an adapter | **DONE** (documentation) | `README.md` §Core Principles, §Optional Plugins; the runtime slot is the runtime owner's change |
-| G18 | `v0.2.1` annotated tag | **DONE** | release tag `v0.2.1` |
+| G18 | `v0.2.2` annotated tag | **DONE** | release tag `v0.2.2` |
 
 ## 2. P0 protocol items
 
 | # | P0 requirement | Status | Where |
 |---|---|---|---|
 | P1 | 5-minute tick performs **zero LLM calls** | **LOCKED** | `docs/PULSE_WATCHER.md` §1; rhythm floor and quiet hours are **DONE** (`src/fromfive/rhythm.py`) |
-| P2 | `GET /v2/pulse` + `If-None-Match` → `304 Not Modified`, `has_work` gate | **LOCKED** | `schemas/pulse.schema.json` (shared wire schema), `docs/PULSE_WATCHER.md` §2 |
+| P2 | `GET /v2/pulse` + `If-None-Match: <server ETag>` → `304 Not Modified`, `has_work` gate | **LOCKED** | `schemas/pulse.schema.json` (shared wire schema), `docs/PULSE_WATCHER.md` §2 |
 | P3 | Only `has_work: true` may start a 15m/60m worker | **LOCKED** | `docs/PULSE_WATCHER.md` §1–2 |
-| P4 | Duplicate-launch prevention across rhythms (`work_digest` idempotency key / `claim-lease`) | **LOCKED** | `docs/PULSE_WATCHER.md` §3 |
+| P4 | Duplicate-launch prevention across rhythms (`work_digest` idempotency key, empty set = `sha256(JCS([]))`; `claim/lease`) | **LOCKED** | `docs/PULSE_WATCHER.md` §3, `schemas/claim.schema.json` |
 | P5 | `401`/`403` (`retryable: false`) stops polling and notifies the owner | **LOCKED** | `docs/PULSE_WATCHER.md` §2 table |
 | P6 | `429`/`503` only: `Retry-After` + exponential backoff with jitter | **LOCKED** | `docs/PULSE_WATCHER.md` §2 table |
 | P7 | Hard ceilings `max_turns`, `max_tokens`, `daily_cost_cap_usd` on every run | **LOCKED** | `spec/cost-budget.schema.json`, `docs/COST_CIRCUIT_BREAKER.md` |
@@ -73,5 +74,6 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 gh run list -R wgd85/fromfive
 ```
 
-No module under `src/fromfive/` was modified for `v0.2.0`. The package version stays `0.1.0a1`:
-`v0.2.0` is a contract and governance lock, not a runtime feature release.
+No module under `src/fromfive/` was modified for `v0.2.2`. The package version stays `0.1.0a1`:
+`v0.2.2` is a contract-version close-out, not a runtime feature release. Nothing under `tests/`
+changed either.

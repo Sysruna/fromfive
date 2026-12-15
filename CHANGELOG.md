@@ -3,6 +3,50 @@
 All notable changes are recorded here. Versions follow the release tags; a contract change is called
 out separately because consumers pin a digest, not a branch.
 
+## v0.2.2 — 2026-12-15 — contract version close-out (claim lease, ETag, empty work digest)
+
+Documentation, schema and REUSE only. **No module under `src/fromfive/` and no test changed**; the
+package version stays `0.1.0a1`.
+
+Changed
+- The five shared contracts and `schemas/contracts/contracts.lock.json` are replaced with the `0.2.2`
+  release, byte-identical to `sysruna-shared-contracts-v0.2.2.zip` and to the other five
+  repositories: identifier `1329` B `sha256:e9075b28…`, schema-pin `1221` B `sha256:92320fc9…`,
+  authzen-decision `1319` B `sha256:79dc5061…`, problem `1855` B `sha256:9100d00d…`, receipt `3322` B
+  `sha256:f93a9137…`, lock `0.2.2`.
+- `identifier.schema.json` / `schema-pin.schema.json` gain the `agent`, `owner` and `adapter` URN kinds
+  (14 kinds in total) and allow a dot inside `<namespace>`, so a reverse-domain label such as
+  `com.stripe/rest` is a valid namespace. `receipt.schema.json` pins `receipt_version` to `"0.2.2"`,
+  and every contract `$id` moves to `https://schemas.sysruna.com/contracts/0.2.2/`.
+- `schemas/pulse.schema.json` is re-verified byte-identical (`sha256:d5ddb715…`, 1482 bytes); its body
+  is unchanged.
+- `docs/PULSE_WATCHER.md` now pins the two details a 5-minute tick can otherwise get wrong: the
+  conditional request sends the **server's `ETag`** verbatim (`workspace_cursor` is a body member, not
+  an entity tag, and may differ), and an empty work set has one standard digest,
+  `sha256(JCS([])) = sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`, which a
+  tick treats as *no work*. §3 also describes the `POST /v2/claim` lease against the shipped schema
+  (`acquired` / `already_claimed` / `expired`, 30–3600 s TTL).
+- `docs/CONTRACTS.md`, `docs/P0_CONFORMANCE.md`, `README.md` state contract version `0.2.2`, the real
+  byte counts and digest prefixes, and the two wire schemas shared with `syncdok`.
+- `tools/verify_contracts.py`: receipt controls use `0.2.2` (the previous `0.2.1` is the negative
+  control), the positives cover the `agent` / `owner` / `adapter` kinds, a reverse-domain namespace and
+  one claim request / response, and the negatives cover a sub-30-second lease and a status outside the
+  enum — 12 positive / 18 negative controls, up from 7 / 13.
+
+Added
+- `schemas/claim.schema.json` — the `POST /v2/claim` lease contract, shared with `syncdok` and pinned
+  in the lock under `wire_schemas` (`sha256:e96c965f…`, 2358 bytes).
+- `schemas/examples/claim.example.json` — a valid claim request, validated against the schema by
+  `tools/verify_contracts.py` on every push and pull request.
+
+Verification at this tag
+- `PYTHONPATH=src python3 -m fromfive.cli validate` — standalone specs and example rhythms OK
+- `PYTHONPATH=src python3 -m unittest discover -s tests` — 4/4
+- `python3 tools/verify_contracts.py` — 7 documents byte-identical to the lock at `0.2.2`, 2 wire
+  schemas verified, 2 wire examples valid, 12 positive and 18 negative controls behaved
+- `python3 tools/verify_specs.py` — 3 spec schemas pinned, 2 spec examples valid, 1 shared wire
+  schema example valid, 7 negative controls rejected
+
 ## v0.2.1 — 2026-12-15 — contract hotfix (byte identity, shared pulse, governance)
 
 Documentation, schema and governance only. **No module under `src/fromfive/` changed**; the package

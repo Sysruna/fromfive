@@ -4,11 +4,12 @@
 
 `FromFive` is a **100% standalone, open-source personal AI staff** designed for mobile/web-first daily use with strict data sovereignty. It benchmarks the core user experience of commercial personal AI assistants while running cleanly on your own official API keys (BYOK) or local LLMs (Ollama / vLLM) — no closed-platform lock-in and no ToS-violating OAuth workarounds.
 
-> **Status: `v0.2.1` is a contract hotfix on top of the `v0.2.0` lock.** It moves the shared
-> lightweight contracts to the single standard path `schemas/contracts/` with one lock file, byte
-> identical across the six repositories that publish them, adopts the shared `schemas/pulse.schema.json`
-> wire schema instead of a private copy under `spec/`, and completes the repository governance
-> (`CODE_OF_CONDUCT.md`, `.reuse/dep5`). The runtime package remains `0.1.0a1`;
+> **Status: `v0.2.2` is the contract-version close-out on top of the `v0.2.1` hotfix.** It ships the
+> shared contracts, the pulse wire schema and the new `POST /v2/claim` lease schema as byte-identical
+> copies of `sysruna-shared-contracts-v0.2.2.zip` (14 URN kinds, reverse-domain namespaces,
+> `receipt_version: "0.2.2"`), and pins the two pulse details a tick can otherwise get wrong: the
+> conditional token is the server's `ETag`, and an empty work set has the standard digest
+> `sha256(JCS([]))`. The runtime package remains `0.1.0a1`;
 > [`docs/P0_CONFORMANCE.md`](docs/P0_CONFORMANCE.md) states exactly which items are implemented and
 > which are locked for the runtime owner. No module under `src/fromfive/` changed in this release.
 
@@ -30,38 +31,42 @@
 | **Phone & Voice** | Voice interface, call handling, and call summarization | Explicit user approval before outbound calls; AI notice spoken first |
 | **Tasks & Rhythm Engine** | `5m` / `15m` / `60m` recurring monitoring, tasks, and daily digests | Quiet hours, per-task failure isolation, hard cost ceilings, global kill-switch |
 
-## Safety contracts (`v0.2.1`)
+## Safety contracts (`v0.2.2`)
 
 | Contract | Rule | Document / schema |
 | :--- | :--- | :--- |
-| **0-token 5-minute watch** | The tick reads `GET /v2/pulse` (`304 Not Modified` = nothing changed) and only `has_work: true` may start a worker or an LLM session | [`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md) · [`schemas/pulse.schema.json`](schemas/pulse.schema.json) |
-| **No duplicate runs** | `work_digest` idempotency key plus an optional `SyncDok` `claim/lease`, so `5m` and `15m` cannot run the same job twice | [`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md) §3 |
+| **0-token 5-minute watch** | The tick reads `GET /v2/pulse` with `If-None-Match` set to the server's last `ETag` (`304 Not Modified` = nothing changed) and only `has_work: true` may start a worker or an LLM session | [`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md) · [`schemas/pulse.schema.json`](schemas/pulse.schema.json) |
+| **No duplicate runs** | `work_digest` idempotency key (empty set = `sha256(JCS([]))`) plus an optional `SyncDok` `claim/lease` shaped by `schemas/claim.schema.json`, so `5m` and `15m` cannot run the same job twice | [`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md) §3 · [`schemas/claim.schema.json`](schemas/claim.schema.json) |
 | **Polling that stops** | `401`/`403` (`retryable: false`) stops polling and tells the owner; only `429`/`503` back off with `Retry-After` | [`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md) §2 |
 | **Cost circuit breaker** | `max_turns` (12), `max_tokens` (60 000), `daily_cost_cap_usd` (2.00) — reaching any one halts the run and notifies the owner | [`docs/COST_CIRCUIT_BREAKER.md`](docs/COST_CIRCUIT_BREAKER.md) · [`spec/cost-budget.schema.json`](spec/cost-budget.schema.json) |
 | **Local daemon hardening** | Loopback-only bind, strict `Origin` allowlist (WebSocket upgrades included), `Host` check against DNS rebinding, secrets only in the OS keychain | [`docs/LOCAL_DAEMON_SECURITY.md`](docs/LOCAL_DAEMON_SECURITY.md) |
 | **AI disclosure, default on** | Every outbound channel carries `X-AI-Generated` plus a plain-language sentence; turning it off is an owner action and is recorded | [`docs/EU_AI_ACT_DISCLOSURE.md`](docs/EU_AI_ACT_DISCLOSURE.md) · [`spec/outbound-notice.schema.json`](spec/outbound-notice.schema.json) |
 
-## Shared lightweight contracts (`v0.2.1`)
+## Shared lightweight contracts (`v0.2.2`)
 
 Five JSON Schema contracts with zero runtime dependencies, shipped **byte-identically** by all six
 repositories of the standard (`vestmd`, `fromfive`, `rolemd`, `agentapis`, `syncdok`, `vroker`) at the
 single path `schemas/contracts/`, with one `contracts.lock.json` that pins the SHA-256 of every file.
-Every contract carries the same `$id` under `https://schemas.sysruna.com/contracts/0.2.1/`, so the same
+Every contract carries the same `$id` under `https://schemas.sysruna.com/contracts/0.2.2/`, so the same
 document resolves to the same URL from every product — no per-repository variant, and a drift between
 two products is visible as a diff.
 
 | Contract | Bytes | `sha256` prefix |
 | :--- | ---: | :--- |
-| [`schemas/contracts/identifier.schema.json`](schemas/contracts/identifier.schema.json) — URN + digest | 1244 | `244c4ee5…` |
-| [`schemas/contracts/schema-pin.schema.json`](schemas/contracts/schema-pin.schema.json) — version & pin | 1200 | `7a9cbb36…` |
-| [`schemas/contracts/authzen-decision.schema.json`](schemas/contracts/authzen-decision.schema.json) — AuthZEN 1.0 decision | 1298 | `a7965265…` |
-| [`schemas/contracts/problem.schema.json`](schemas/contracts/problem.schema.json) — RFC 9457 problem | 1834 | `c51c2970…` |
-| [`schemas/contracts/receipt.schema.json`](schemas/contracts/receipt.schema.json) — receipt envelope | 3259 | `bef14ffa…` |
+| [`schemas/contracts/identifier.schema.json`](schemas/contracts/identifier.schema.json) — URN + digest | 1329 | `e9075b28…` |
+| [`schemas/contracts/schema-pin.schema.json`](schemas/contracts/schema-pin.schema.json) — version & pin | 1221 | `92320fc9…` |
+| [`schemas/contracts/authzen-decision.schema.json`](schemas/contracts/authzen-decision.schema.json) — AuthZEN 1.0 decision | 1319 | `79dc5061…` |
+| [`schemas/contracts/problem.schema.json`](schemas/contracts/problem.schema.json) — RFC 9457 problem | 1855 | `9100d00d…` |
+| [`schemas/contracts/receipt.schema.json`](schemas/contracts/receipt.schema.json) — receipt envelope | 3322 | `f93a9137…` |
 
-One wire schema is shared with another product rather than owned here:
-[`schemas/pulse.schema.json`](schemas/pulse.schema.json) is the `GET /v2/pulse` body of the 5-minute
-0-token watcher, shared with `syncdok` and recorded in the lock under `wire_schemas`
-(`sha256:d5ddb715…`, 1482 bytes).
+Two wire schemas are shared with another product rather than owned here, both recorded in the lock
+under `wire_schemas`:
+
+- [`schemas/pulse.schema.json`](schemas/pulse.schema.json) — the `GET /v2/pulse` body of the 5-minute
+  0-token watcher (`sha256:d5ddb715…`, 1482 bytes), shared with `syncdok`.
+- [`schemas/claim.schema.json`](schemas/claim.schema.json) — the `POST /v2/claim` lease request and
+  response (`sha256:e96c965f…`, 2358 bytes), shared with `syncdok`; examples live at
+  [`schemas/examples/`](schemas/examples/).
 
 Rules (full text in [`docs/CONTRACTS.md`](docs/CONTRACTS.md), digests in
 [`schemas/contracts/contracts.lock.json`](schemas/contracts/contracts.lock.json)): a policy **denial**

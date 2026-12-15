@@ -2,9 +2,11 @@
 
 Wire and configuration contracts that an implementer, an adapter or a counterpart product codes
 against. All are **JSON Schema Draft 2020-12** with a `$id` pinned to an immutable `v0.2.0` raw URL.
-The cross-product contracts live in [`../schemas/contracts/`](../schemas/contracts/), and the wire
-schema this product shares with `syncdok` lives in [`../schemas/pulse.schema.json`](../schemas/pulse.schema.json);
-this folder holds only the ones specific to `FromFive`.
+The cross-product contracts live in [`../schemas/contracts/`](../schemas/contracts/), and the two wire
+schemas this product shares with `syncdok` live next to them:
+[`../schemas/pulse.schema.json`](../schemas/pulse.schema.json) and
+[`../schemas/claim.schema.json`](../schemas/claim.schema.json); this folder holds only the ones specific
+to `FromFive`.
 
 | Spec | What it fixes | Governing document |
 |---|---|---|
@@ -18,7 +20,7 @@ Index at this tag (full URL):
 - `https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/cost-budget.schema.json`
 - `https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/outbound-notice.schema.json`
 
-## Where the pulse schema went
+## The shared wire schemas
 
 Until `v0.2.0` this folder held a product-private `pulse.schema.json` (`ok`, `pulse_version`,
 `etag`, `next_after_seconds`). `v0.2.1` retires that copy: `GET /v2/pulse` is a signal two products
@@ -28,9 +30,16 @@ read, so its body is the shared wire schema at
 `../schemas/contracts/contracts.lock.json` under `wire_schemas`. The body is
 `schema_version`, `workspace_cursor`, `has_work`, `pending_count`, `pending_ids`, `wake_hashes`,
 `work_digest`, `policy_rev`, `next_min_poll_sec`; [`../docs/PULSE_WATCHER.md`](../docs/PULSE_WATCHER.md)
-§2 says how a tick reads it. Its example lives with the schema at
+§2 says how a tick reads it, including that the conditional request carries the server's `ETag` and not
+`workspace_cursor`. Its example lives with the schema at
 [`../schemas/examples/pulse.example.json`](../schemas/examples/pulse.example.json) and is validated by
 [`../tools/verify_contracts.py`](../tools/verify_contracts.py).
+
+`v0.2.2` adds the second shared wire schema, [`../schemas/claim.schema.json`](../schemas/claim.schema.json)
+(`$id` `https://schemas.sysruna.com/syncdok/2.0/claim.schema.json`, `sha256:e96c965f…`, 2358 bytes):
+the request and response of the `POST /v2/claim` lease that keeps a `5m` and a `15m` tick from running
+the same job twice ([`../docs/PULSE_WATCHER.md`](../docs/PULSE_WATCHER.md) §3). Its example is
+[`../schemas/examples/claim.example.json`](../schemas/examples/claim.example.json).
 
 ## Examples
 
