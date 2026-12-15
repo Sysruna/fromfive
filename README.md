@@ -38,4 +38,4 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-Apache-2.0 — Copyright 2026 Sysruna. Contributions require DCO sign-off (`git commit -s`).
+Apache-2.0 — Copyright 2026 Sysruna. See [LICENSE](./LICENSE). Contributions require DCO sign-off (`git commit -s`).

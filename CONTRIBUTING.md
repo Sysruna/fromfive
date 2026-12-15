@@ -8,6 +8,10 @@ Thank you for contributing to `FromFive`.
 3. **Zero Private Leaks:** Never commit personal domains, private IPs, tokens, or real credentials.
 4. **DCO Sign-Off Required:** Every commit must include `Signed-off-by: Name <email>` (`git commit -s`).
 
+## Contribution Licensing
+
+By submitting a pull request, you agree that your contribution is licensed under the Apache-2.0 License.
+
 ## Local Verification
 ```bash
 PYTHONPATH=src python3 -m unittest discover -s tests -v
