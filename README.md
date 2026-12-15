@@ -94,5 +94,7 @@ Apache-2.0 — Copyright 2026 Sysruna. See [LICENSE](./LICENSE) and
 
 ## Topics
 
-`ai-agents` · `ai-assistant` · `personal-assistant` · `byok` · `local-llm` · `self-hosted` ·
-`data-sovereignty` · `cost-control` · `eu-ai-act` · `pwa` · `fromfive` · `open-source`
+The repository's GitHub topics are `ai-agents` · `ai-assistant` · `byok` · `cost-control` · `fromfive` ·
+`local-llm` · `open-source` · `personal-assistant` · `self-hosted`. `data-sovereignty` and `eu-ai-act`
+are the terms this release is written around; they are declared in the safety contracts above until they
+are added to the repository topics.
