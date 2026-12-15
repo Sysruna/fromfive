@@ -1,0 +1,30 @@
+FromFive (fromfive)
+Copyright 2026 Sysruna
+
+This product includes software developed as part of the FromFive project
+(https://github.com/wgd85/fromfive).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE or
+LICENSES/Apache-2.0.txt).
+
+The shared contract documents under contracts/ are identical, apart from the
+"$id" member, to those published in vestmd (https://github.com/wgd85/vestmd);
+the digests in contracts/contracts.lock.json are the same in both repositories.
+
+Third-party notices
+
+  None. This repository vendors no third-party source code or data.
+
+  The implementation interoperates with, and cites by name, the following
+  specifications and instruments, which remain the property of their
+  publishers:
+
+    - Regulation (EU) 2024/1689 (AI Act), Article 50 transparency obligations
+    - OpenID AuthZEN 1.0 and OpenID CAEP (OpenID Foundation)
+    - RFC 6750, RFC 8785, RFC 9457 (IETF Trust)
+    - JSON Schema 2020-12 (json-schema.org)
+
+  Optional dependencies (BYOK provider SDKs, local LLM runtimes) are installed
+  by the user and are not bundled. No dependency is modified here.
+
+Where this file and LICENSE differ, LICENSE governs.

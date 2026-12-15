@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/rhythm.schema.json",
   "title": "FromFive Rhythm Task Schema",
   "type": "object",
   "required": [

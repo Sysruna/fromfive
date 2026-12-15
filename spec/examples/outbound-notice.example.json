@@ -1,0 +1,13 @@
+{
+  "ai_generated": true,
+  "disclosure_version": "1",
+  "channel": "email",
+  "headers": [
+    { "name": "X-AI-Generated", "value": "true" },
+    { "name": "X-AI-Disclosure-Version", "value": "1" },
+    { "name": "X-AI-Agent", "value": "fromfive" }
+  ],
+  "human_readable": "This message was written by an AI assistant (FromFive) on the account owner's instruction; reply to the owner to reach a person.",
+  "footer": "Sent by FromFive, an AI assistant acting for the account owner. Human review is available on request.",
+  "reviewed_by_human": false
+}

@@ -1,8 +1,18 @@
 ## Summary
-- [ ] Describe what this PR changes.
+
+<!-- What changes, and why. Link the issue or record the decision under DISPUTES.md. -->
 
 ## Checklist
+
 - [ ] Core functionality remains 100% standalone (no forced external dependencies)
 - [ ] `PYTHONPATH=src python3 -m unittest discover -s tests -v` passes
+- [ ] `PYTHONPATH=src python3 -m fromfive.cli validate` passes
 - [ ] Zero private hosts, private IPs, tokens, or personal data included
-- [ ] Commit includes DCO `Signed-off-by:` trailer
+- [ ] Every commit carries the DCO trailer `Signed-off-by: <author> <author email>` (`git commit -s`)
+- [ ] SPDX `Apache-2.0` line on every new file
+- [ ] No model call added to a 5-minute tick (`docs/PULSE_WATCHER.md`)
+- [ ] Safety defaults (cost ceilings, AI disclosure, loopback bind, `Origin` allowlist) are not loosened
+- [ ] If a shared contract changed: `contracts/contracts.lock.json` regenerated, **and** the same change
+      is prepared for `wgd85/vestmd` (`contracts/README.md` §6)
+- [ ] If a spec changed: `spec/README.md` followed, examples still valid, `$id` versioned
+- [ ] If a P0 item moved: the matching row in `docs/P0_CONFORMANCE.md` is updated
