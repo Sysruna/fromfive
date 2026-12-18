@@ -1,0 +1,26 @@
+# FromFive (fromfive)
+
+> Standalone open-source personal AI staff with a 0-token 5-minute watch daemon (`GET /v2/pulse`), hard cost circuit breakers, BYOK/Ollama sovereignty, loopback daemon security, and EU AI Act Article 50 notices.
+
+## Core Design & Safety Contracts (`v0.2.2`)
+
+- **0-token 5m watch**: Checks `GET /v2/pulse` with `If-None-Match: <ETag>` (`304 Not Modified` spawns zero model calls) and deduplicates jobs via `sha256(JCS([]))` `work_digest` + optional `POST /v2/claim` leases
+- **Cost circuit breaker**: Halts execution when `max_turns` (12), `max_tokens` (60,000), or `daily_cost_cap_usd` ($2.00) triggers
+- **Loopback hardening & secret isolation**: Loopback-only daemon, strict `Origin` + `Host` allowlists, OS keychain vault (`{{vault:<key>}}` late binding, zero-echo logs)
+- **EU AI Act Art. 50 disclosure**: Default-on `X-AI-Generated` header and plain-language AI attribution on outbound human channels
+- **Built-in extensions**: Browser Agent (1-tap HITL before payment/submit), Personal Vault, Phone & Voice (outbound AI announcement), Multi-Rhythm Scheduler (`5m`/`15m`/`60m`)
+
+## Quickstart Commands
+
+- `python3 -m fromfive.cli init`
+- `python3 -m fromfive.cli validate`
+- `python3 -m fromfive.cli status`
+- `python3 -m unittest discover -s tests -v`
+
+## Key Docs
+
+- [docs/PULSE_WATCHER.md](https://github.com/Sysruna/fromfive/blob/main/docs/PULSE_WATCHER.md)
+- [docs/COST_CIRCUIT_BREAKER.md](https://github.com/Sysruna/fromfive/blob/main/docs/COST_CIRCUIT_BREAKER.md)
+- [docs/LOCAL_DAEMON_SECURITY.md](https://github.com/Sysruna/fromfive/blob/main/docs/LOCAL_DAEMON_SECURITY.md)
+- [docs/EU_AI_ACT_DISCLOSURE.md](https://github.com/Sysruna/fromfive/blob/main/docs/EU_AI_ACT_DISCLOSURE.md)
+- [docs/P0_CONFORMANCE.md](https://github.com/Sysruna/fromfive/blob/main/docs/P0_CONFORMANCE.md)

@@ -1,8 +1,45 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="FromFive — Standalone Personal AI Staff & Zero-Token 5-Minute Watch Daemon" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Sysruna/fromfive/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/fromfive/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Sysruna/fromfive/actions/workflows/contracts.yml"><img src="https://github.com/Sysruna/fromfive/actions/workflows/contracts.yml/badge.svg" alt="Contracts" /></a>
+  <a href="https://github.com/Sysruna/fromfive/actions/workflows/schemas.yml"><img src="https://github.com/Sysruna/fromfive/actions/workflows/schemas.yml/badge.svg" alt="Schemas" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-10b981?style=flat-square" alt="Apache-2.0" /></a>
+  <a href="./docs/EU_AI_ACT_DISCLOSURE.md"><img src="https://img.shields.io/badge/EU_AI_Act-Art._50_Default--On-22d3ee?style=flat-square" alt="EU AI Act Art. 50" /></a>
+  <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
+</p>
+
 # FromFive (`fromfive`)
 
 > **Your open-source personal AI staff, working on your rhythm — starting from 5 minutes.**
 
-`FromFive` is a **100% standalone, open-source personal AI staff** designed for mobile/web-first daily use with strict data sovereignty. It benchmarks the core user experience of commercial personal AI assistants while running cleanly on your own official API keys (BYOK) or local LLMs (Ollama / vLLM) — no closed-platform lock-in and no ToS-violating OAuth workarounds.
+`FromFive` is a **100% standalone, open-source personal AI staff** designed for mobile/web-first daily automation with strict **data & cost sovereignty**. Bring your own official API keys (**BYOK**) or local **Ollama / vLLM** models — no cloud subscription scraping, no surprise $200 cron bills, and a 5-minute deterministic watch loop that consumes **zero LLM tokens** when nothing changed.
+
+### Why `FromFive` Over Naive Cron Agent Scripts?
+
+| Common Personal Agent Hazards | `FromFive` Built-In Guarantees |
+| :--- | :--- |
+| **5-minute polling burns tokens all night** | **`GET /v2/pulse` + `ETag` (`304 Not Modified`)**: strictly **0 model tokens** until `has_work: true` |
+| **Overlapping `5m`/`15m` schedules double-act** | **Deterministic `work_digest` (`JCS`)** + optional `POST /v2/claim` lease idempotency |
+| **Runaway loops drain API credits** | **Hard Cost Circuit Breaker**: `max_turns` (12), `max_tokens` (60k), `daily_cost_cap_usd` ($2.00) |
+| **Secrets leak to LLMs & LAN attackers** | **`{{vault:<key>}}` late binding**, zero-echo redaction, OS keychain & **loopback + Host/Origin check** |
+
+### Zero-Token Watch & Safety Loop
+
+```mermaid
+flowchart LR
+  TICK["5m / 15m / 60m Rhythm Tick
+(Zero LLM Cost)"] -->|"GET /v2/pulse + If-None-Match"| CHECK{"ETag 304
+or has_work?"}
+  CHECK -->|"304 / false"| SLEEP["Sleep Until Next Tick
+(0 Tokens Spent)"]
+  CHECK -->|"has_work: true"| EXEC["Bounded Agent Run
+(BYOK or Ollama · Loopback Daemon)"]
+  EXEC --> SAFE["Cost Breaker + Late Vault Bind
++ HITL Gate + X-AI-Generated Notice"]
+```
 
 > **Status: `v0.2.2` is the contract-version close-out on top of the `v0.2.1` hotfix.** It ships the
 > shared contracts, the pulse wire schema and the new `POST /v2/claim` lease schema as byte-identical
@@ -11,7 +48,7 @@
 > conditional token is the server's `ETag`, and an empty work set has the standard digest
 > `sha256(JCS([]))`. The runtime package remains `0.1.0a1`;
 > [`docs/P0_CONFORMANCE.md`](docs/P0_CONFORMANCE.md) states exactly which items are implemented and
-> which are locked for the runtime owner. No module under `src/fromfive/` changed in this release.
+> which are locked for the runtime owner. No module under `src/fromfive/` changed in this release. See [`llms.txt`](./llms.txt).
 
 ## Core Principles
 
@@ -113,9 +150,18 @@ Apache-2.0 — Copyright 2026 Sysruna. See [LICENSE](./LICENSE) and
 [`LICENSES/Apache-2.0.txt`](./LICENSES/Apache-2.0.txt) and [`.reuse/dep5`](./.reuse/dep5). Contributions require DCO sign-off
 (`git commit -s`). See [NOTICE](./NOTICE) for cited standards.
 
+## Part of the Open AI Agent Stack ([Sysruna](https://github.com/Sysruna))
+
+`FromFive` installs and runs 100% standalone, with optional off-by-default integrations across the Sysruna stack (machine summary: [`llms.txt`](./llms.txt)):
+
+- **[`ufq-id`](https://github.com/Sysruna/ufq-id)** — Post-quantum ephemeral agent identity (`ML-KEM-768` TOFU + `BLAKE3` ratchet + Redis Lua CAS)
+- **[`rolemd`](https://github.com/Sysruna/rolemd)** — Portable `ROLE.md` job profiles, monotonic safety merge & `SKILL.md` / `AGENTS.md` compiler
+- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation, AuthZEN 1.0 & confused-deputy parameter guards
+- **[`agentapis`](https://github.com/Sysruna/agentapis)** — Machine-readable catalog of agent-allowed APIs, MCP servers & x402 endpoints
+- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe multi-agent docking hub uniting CLI agents, BYOK APIs & local models for one owner
+- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Standalone personal AI staff & zero-token 5-minute pulse watcher with hard cost circuit breakers
+- **[`vroker`](https://github.com/Sysruna/vroker)** — Open `VROKER.md` protocol for agent sourcing, barter credits & deterministic milestone escrow
+
 ## Topics
 
-The repository's GitHub topics are `ai-agents` · `ai-assistant` · `byok` · `cost-control` · `fromfive` ·
-`local-llm` · `open-source` · `personal-assistant` · `self-hosted`. `data-sovereignty` and `eu-ai-act`
-are the terms this release is written around; they are declared in the safety contracts above until they
-are added to the repository topics.
+`fromfive` · `ai-assistant` · `personal-assistant` · `ai-agents` · `byok` · `local-llm` · `ollama` · `vllm` · `data-sovereignty` · `eu-ai-act` · `cost-control` · `automation` · `cron` · `scheduler` · `self-hosted` · `privacy-first` · `human-in-the-loop` · `open-source` · `agent-runtime` · `sysruna`
