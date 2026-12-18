@@ -71,7 +71,7 @@ PYTHONPATH=src python3 -m fromfive.cli validate
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 # contracts workflow: draft + pin + digest + examples + negative controls
 # schemas workflow:   every spec/*.schema.json is Draft 2020-12, every example validates
-gh run list -R wgd85/fromfive
+gh run list -R Sysruna/fromfive
 ```
 
 No module under `src/fromfive/` was modified for `v0.2.2`. The package version stays `0.1.0a1`:

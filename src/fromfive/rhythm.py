@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from typing import Optional
 
 MIN_RHYTHM_MINUTES = 5
@@ -12,6 +13,12 @@ MIN_RHYTHM_MINUTES = 5
 class QuietHours:
     start_hour: int
     end_hour: int
+    tz_name: str = "UTC"
+
+    def local_hour(self, now: datetime) -> int:
+        if now.tzinfo is None:
+            return now.hour
+        return now.astimezone(ZoneInfo(self.tz_name)).hour
 
     def is_quiet(self, hour: int) -> bool:
         if self.start_hour == self.end_hour:
@@ -50,7 +57,7 @@ class RhythmEngine:
     def due_tasks(self, now: datetime) -> list[RhythmTask]:
         due: list[RhythmTask] = []
         for task in self._tasks.values():
-            if task.quiet_hours and task.quiet_hours.is_quiet(now.hour):
+            if task.quiet_hours and task.quiet_hours.is_quiet(task.quiet_hours.local_hour(now)):
                 continue
             if task.last_run_at is None:
                 due.append(task)
@@ -63,3 +70,26 @@ class RhythmEngine:
 
     def list_tasks(self) -> list[RhythmTask]:
         return list(self._tasks.values())
+
+
+@dataclass
+class MeteredBudget:
+    """P7/P8 Fail-Closed runtime turn, token & daily cost circuit breaker."""
+    max_turns: int = 12
+    max_tokens: int = 60_000
+    daily_cost_cap_usd: float = 2.0
+    turns_used: int = 0
+    tokens_used: int = 0
+    cost_usd: float = 0.0
+
+    def record(self, *, turns: int = 1, tokens: int = 0, cost_usd: float = 0.0) -> None:
+        self.turns_used += turns
+        self.tokens_used += tokens
+        self.cost_usd += cost_usd
+        if self.turns_used > self.max_turns or self.tokens_used > self.max_tokens or self.cost_usd > self.daily_cost_cap_usd:
+            raise RuntimeError("COST_CIRCUIT_BREAKER_TRIPPED")
+
+
+def ai_disclosure_headers(disclosed: bool = True) -> dict[str, str]:
+    """EU AI Act Art. 50 default AI disclosure header."""
+    return {"X-AI-Generated": "true" if disclosed else "false"}

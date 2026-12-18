@@ -19,7 +19,7 @@ CI permissions for a publish job are minimal: `permissions: {contents: read, id-
 ```bash
 # 1. main is green and the tree is clean
 git switch main && git pull --ff-only
-gh run list -R wgd85/fromfive -L 1
+gh run list -R Sysruna/fromfive -L 1
 
 # 2. verify
 PYTHONPATH=src python3 -m fromfive.cli validate
@@ -31,7 +31,7 @@ git push origin main
 git push origin vX.Y.Z
 
 # 4. GitHub release from the tag
-gh release create vX.Y.Z -R wgd85/fromfive --title "FromFive vX.Y.Z — <summary>" --notes-file <notes>.md
+gh release create vX.Y.Z -R Sysruna/fromfive --title "FromFive vX.Y.Z — <summary>" --notes-file <notes>.md
 ```
 
 ## 3. What each release note must state

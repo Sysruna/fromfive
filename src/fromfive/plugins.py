@@ -26,6 +26,7 @@ class PluginRegistry:
         PluginSlot("vestmd", "Enforce scoped JIT session leases and parameter guards"),
         PluginSlot("syncdok", "Connect multiple personal AI staff to a shared hub"),
         PluginSlot("agentapis", "Discover agent-allowed APIs, MCP servers, and x402 endpoints"),
+        PluginSlot("vroker", "Discover, bid, verify, and settle milestone tasks via VROKER.md"),
     )
 
     def __init__(self) -> None:

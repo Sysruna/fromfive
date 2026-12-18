@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/cost-budget.schema.json",
+  "$id": "https://raw.githubusercontent.com/Sysruna/fromfive/v0.2.0/spec/cost-budget.schema.json",
   "title": "Agent Run Cost Budget — hard circuit breaker",
   "description": "Three hard ceilings applied to every autonomous run. Reaching any of them stops the run (fail-closed) and notifies the owner; it never degrades into 'keep going, just cheaper'. Defaults are the values below; making a limit larger is an owner decision, never an agent decision.",
   "type": "object",

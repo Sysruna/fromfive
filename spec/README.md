@@ -16,9 +16,9 @@ to `FromFive`.
 
 Index at this tag (full URL):
 
-- `https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/rhythm.schema.json`
-- `https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/cost-budget.schema.json`
-- `https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/outbound-notice.schema.json`
+- `https://raw.githubusercontent.com/Sysruna/fromfive/v0.2.0/spec/rhythm.schema.json`
+- `https://raw.githubusercontent.com/Sysruna/fromfive/v0.2.0/spec/cost-budget.schema.json`
+- `https://raw.githubusercontent.com/Sysruna/fromfive/v0.2.0/spec/outbound-notice.schema.json`
 
 ## The shared wire schemas
 

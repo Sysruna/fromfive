@@ -18,7 +18,7 @@
 1. **Standalone First (Zero Forced Dependencies):** Installs and runs completely on its own with built-in HITL confirmation, global kill-switch, and zero-echo secret vault.
 2. **Multi-Rhythm Autonomous Execution:** Wake up on your schedule — `5m`, `15m`, `60m`, or custom intervals — with quiet hours, idempotency guards, and isolated failure handling. The 5-minute tick is a **0-token deterministic watcher**: it never calls a model ([`docs/PULSE_WATCHER.md`](docs/PULSE_WATCHER.md)).
 3. **Data & Model Sovereignty:** Bring your own official API keys (BYOK) or local models (Ollama/vLLM). Your personal locker and secrets never leak into LLM prompts.
-4. **Optional Ecosystem Plugins:** Integrations with [`rolemd`](https://github.com/wgd85/rolemd), [`vestmd`](https://github.com/wgd85/vestmd), [`syncdok`](https://github.com/wgd85/syncdok), [`agentapis`](https://github.com/wgd85/agentapis) and [`vroker`](https://github.com/wgd85/vroker) are strictly optional adapters, off by default.
+4. **Optional Ecosystem Plugins:** Integrations with [`rolemd`](https://github.com/Sysruna/rolemd), [`vestmd`](https://github.com/Sysruna/vestmd), [`syncdok`](https://github.com/Sysruna/syncdok), [`agentapis`](https://github.com/Sysruna/agentapis) and [`vroker`](https://github.com/Sysruna/vroker) are strictly optional adapters, off by default.
 5. **It stops instead of guessing:** three hard cost ceilings per run, a disclosure on everything it
    sends in your name, and a local server that only the loopback interface can reach.
 

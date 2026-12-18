@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/wgd85/fromfive/v0.2.0/spec/outbound-notice.schema.json",
+  "$id": "https://raw.githubusercontent.com/Sysruna/fromfive/v0.2.0/spec/outbound-notice.schema.json",
   "title": "Outbound AI Disclosure (EU AI Act Article 50) — default on",
   "description": "Every outbound adapter (email, chat, webhook, SMS, voice, document) attaches a machine-readable marker and a human-readable statement that the content is AI-generated. Enabled by default; turning it off is an owner action and is recorded.",
   "type": "object",
