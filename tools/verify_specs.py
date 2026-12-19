@@ -29,7 +29,7 @@ PIN = re.compile(
 PULSE_SCHEMA = pathlib.Path("schemas/pulse.schema.json")
 PULSE_EXAMPLE = pathlib.Path("schemas/examples/pulse.example.json")
 
-OWNER = os.environ.get("OWNER", "wgd85")
+OWNER = os.environ.get("OWNER", "Sysruna")
 REPO = os.environ.get("REPO_NAME", "fromfive")
 SPEC = pathlib.Path("spec")
 

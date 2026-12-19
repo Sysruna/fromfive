@@ -52,7 +52,7 @@ an appointed representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported to the
 community leaders responsible for enforcement. For this project that is the repository maintainer
-(`@wgd85`), reachable through GitHub: open a **private report** to the maintainer's account, or use
+(the Sysruna maintainers), reachable through GitHub: open a **private report** to the maintainer's account, or use
 the private advisory channel described in [`SECURITY.md`](./SECURITY.md) when the report should not
 be visible on the public issue tracker at all.
 

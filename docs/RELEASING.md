@@ -49,7 +49,7 @@ gh release create vX.Y.Z -R Sysruna/fromfive --title "FromFive vX.Y.Z — <summa
 ## 4. Contract releases and `vestmd`
 
 `vestmd` owns the contract index; every repository of the standard publishes the same bytes and the
-same `contracts.lock.json`. A release whose lock differs from `wgd85/vestmd` — or from the standard's
+same `contracts.lock.json`. A release whose lock differs from `Sysruna/vestmd` — or from the standard's
 own ZIP — is not published. See `docs/CONTRACTS.md` §6.
 
 ## 5. Rollback

@@ -25,6 +25,6 @@ jobs:
 
       - name: Verify product specs and the shared pulse wire schema
         env:
-          OWNER: wgd85
+          OWNER: Sysruna
           REPO_NAME: ${{ github.event.repository.name }}
         run: python3 tools/verify_specs.py

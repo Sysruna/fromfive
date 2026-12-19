@@ -28,7 +28,7 @@ git commit -s -m "feat: add pulse dedupe store"
 which appends a trailer matching the commit author:
 
 ```
-Signed-off-by: wgd85 <wgd85@users.noreply.github.com>
+Signed-off-by: Your Name <you@example.com>
 ```
 
 Rules:
