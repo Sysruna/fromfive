@@ -109,7 +109,7 @@ Added
   dual standard error (AuthZEN `200` + `{"decision": false}` vs RFC 9457 + RFC 6750), and the common
   receipt envelope. Zero runtime dependencies.
 - `contracts/contracts.lock.json` — the four contract digests, **identical** to the lock published by
-  `wgd85/vestmd`.
+  `Sysruna/vestmd`.
 - `spec/pulse.schema.json` — the `GET /v2/pulse` body (`has_work`, `work_digest`, `etag`,
   `next_after_seconds`, detector sources) plus `spec/examples/pulse.example.json`.
 - `spec/cost-budget.schema.json` — `max_turns` / `max_tokens` / `daily_cost_cap_usd`, pricing, and
