@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2-ecosystem] - 2026-12-22
+- Synchronized `README.md` with the 18-module `Sysruna` Agent-Native Control Plane (`toolskim`, `memseal`, `sigpass`, `clearsip`).
+
+
 All notable changes are recorded here. Versions follow the release tags; a contract change is called
 out separately because consumers pin a digest, not a branch.
 

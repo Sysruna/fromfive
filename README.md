@@ -165,3 +165,14 @@ Apache-2.0 — Copyright 2026 Sysruna. See [LICENSE](./LICENSE) and
 ## Topics
 
 `fromfive` · `ai-assistant` · `personal-assistant` · `ai-agents` · `byok` · `local-llm` · `ollama` · `vllm` · `data-sovereignty` · `eu-ai-act` · `cost-control` · `automation` · `cron` · `scheduler` · `self-hosted` · `privacy-first` · `human-in-the-loop` · `open-source` · `agent-runtime` · `sysruna`
+
+<!-- sysruna-ecosystem-v022 -->
+## Sysruna Agent-Native Control Plane (`v0.2.2`)
+
+This repository is part of the modular, standalone-first **[Sysruna](https://github.com/Sysruna)** ecosystem (`Apache-2.0`, byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts, stateless MCP `2026-07-28`):
+
+- **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
+- **Governance & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim)
+- **Memory & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive)
+- **Execution, Browser, Voice & HITL**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup)
+- **Orchestration & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker)
