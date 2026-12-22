@@ -90,3 +90,8 @@ class PersonalVault:
                 if v in out:
                     out = out.replace(v, tag)
         return out
+
+    def close(self) -> None:
+        if self._conn is not None:
+            self._conn.close()
+            self._conn = None
