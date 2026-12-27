@@ -16,3 +16,8 @@
       **and** the identical bytes prepared for the other five repositories (`docs/CONTRACTS.md` §6)
 - [ ] If a spec changed: `spec/README.md` followed, examples still valid, `$id` versioned
 - [ ] If a P0 item moved: the matching row in `docs/P0_CONFORMANCE.md` is updated
+
+## AI Disclosure & Human Verification Attestation
+
+- [ ] AI tools were used to draft this PR (leave unchecked if fully human-written)
+- [ ] **Human Verification Attestation**: I checked every factual claim in this PR against its primary source on the date recorded in the PR, and a human has verified the result.
