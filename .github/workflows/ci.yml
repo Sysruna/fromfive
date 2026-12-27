@@ -33,5 +33,12 @@ jobs:
         with:
           fetch-depth: 0
       - name: Gate 3 - Verify DCO Signed-off-by on HEAD
+        env:
+          # On pull_request, HEAD is GitHub's synthetic merge commit; check the PR head commit instead.
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          git log -1 --pretty=%B | grep -q "^Signed-off-by:"
+          if [ -n "$PR_HEAD_SHA" ]; then
+            git log -1 --pretty=%B "$PR_HEAD_SHA" | grep -q "^Signed-off-by:"
+          else
+            git log -1 --pretty=%B | grep -q "^Signed-off-by:"
+          fi
