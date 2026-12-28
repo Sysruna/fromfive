@@ -1,0 +1,21 @@
+{
+  "name": "fromfive",
+  "service_urn": "urn:x-sysruna:adapter:sysruna/fromfive@0.2.2",
+  "version": "0.2.2",
+  "contracts_version": "0.2.2",
+  "status": "public",
+  "layer": "runtime",
+  "repository": "https://github.com/Sysruna/fromfive",
+  "homepage": "https://www.sysruna.com/oss/fromfive",
+  "license": "Apache-2.0",
+  "summary": "Standalone 0-token 5-minute watch daemon, 2-error & cost circuit breakers, KR/EU AI disclosure headers, and durable queue hook.",
+  "interfaces": [
+    "cli",
+    "http"
+  ],
+  "healthPath": "/health",
+  "authModes": [
+    "bearer",
+    "none"
+  ]
+}
