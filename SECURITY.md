@@ -1,5 +1,7 @@
 # Security Policy — `FromFive`
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Sysruna/fromfive/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Sysruna/fromfive)
+
 ## Reporting a vulnerability
 
 Open a **private security advisory** on GitHub (Security → Advisories → Report a vulnerability).
